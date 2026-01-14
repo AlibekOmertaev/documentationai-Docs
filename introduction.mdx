@@ -1,0 +1,117 @@
+---
+title: Introduction to AdaptAI
+description: Discover AdaptAI, the AI Employee Support Platform that automates support, provides instant answers, and integrates seamlessly with your tools to save HR time.
+---
+
+## Overview
+
+AdaptAI transforms employee support by automating routine inquiries with AI. You get instant answers to common questions, deep analytics on support trends, and seamless integrations with tools like Slack, Teams, and Gmail. Designed for corporate teams, AdaptAI handles document uploads, multilingual chat, and scales effortlessly for international workforces supporting over 30 languages.
+
+<Callout kind="success">
+AdaptAI saves HR and team leads **40%** of their time on support tasks, letting them focus on strategic work.
+</Callout>
+
+## Key Benefits
+
+AdaptAI delivers measurable value from day one. Deploy it across your organization to reduce support tickets, improve employee satisfaction, and gain insights into common pain points.
+
+<Columns cols={3}>
+  <Card title="Instant Answers" icon="zap" href="#core-features">
+    Employees receive 24/7 AI responses without waiting for human support.
+  </Card>
+  <Card title="Time Savings" icon="clock" href="#benefits">
+    Cut HR support time by 40% through automation and self-service.
+  </Card>
+  <Card title="Deep Analytics" icon="bar-chart-3" href="#analytics">
+    Track query trends, resolution rates, and team performance.
+  </Card>
+</Columns>
+
+## Core Features
+
+### 24/7 AI Support
+
+Your employees chat with AdaptAI anytime. Upload company documents, policies, or FAQs, and the AI provides accurate, context-aware answers.
+
+### Seamless Integrations
+
+Connect AdaptAI to your daily tools for a unified experience.
+
+<Tabs>
+  <Tab title="Slack" icon="message-circle">
+    Post queries directly in Slack channels.
+  </Tab>
+  <Tab title="Microsoft Teams" icon="users">
+    Embed AI support in Teams for team-wide access.
+  </Tab>
+  <Tab title="Gmail" icon="mail">
+    Automate email responses with AI triage.
+  </Tab>
+</Tabs>
+
+### Multilingual Support
+
+AdaptAI handles over 30 languages, perfect for global teams. Switch languages dynamically in chats.
+
+<Callout kind="tip">
+Start with English setup, then enable languages via the dashboard at `https://dashboard.example.com/languages`.
+</Callout>
+
+## Quick Start
+
+Get AdaptAI running in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your account at `https://dashboard.example.com/signup`.
+  </Step>
+  <Step title="Upload Documents" icon="upload">
+    Add your HR policies and FAQs via the dashboard.
+  </Step>
+  <Step title="Integrate Tools" icon="plug">
+    Connect Slack or Teams using your `API_KEY`.
+  </Step>
+  <Step title="Go Live" icon="rocket">
+    Enable AI chat and monitor analytics.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Slack,Teams">
+  ```javascript
+  // Slack integration example
+  const adaptAI = new AdaptAI({ apiKey: 'YOUR_API_KEY' });
+  adaptAI.slack.connect('your-slack-webhook-url');
+  ```
+  ```javascript
+  // Teams integration example
+  const adaptAI = new AdaptAI({ apiKey: 'YOUR_API_KEY' });
+  adaptAI.teams.connect('your-teams-webhook-url');
+  ```
+</CodeGroup>
+
+## Corporate Use Cases
+
+- **Onboarding**: New hires get instant policy answers.
+- **IT Support**: Troubleshoot common issues without tickets.
+- **HR Queries**: Handle PTO, benefits questions 24/7.
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+    Set up AdaptAI step-by-step.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API access.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize for your team.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    See latest updates.
+  </Card>
+</Columns>
+
+<Expandable title="Need Help?" default-open="true">
+  Visit our dashboard at `https://dashboard.example.com` or contact support via `support@example.com`.
+</Expandable>

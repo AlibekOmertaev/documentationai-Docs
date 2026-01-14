@@ -1,0 +1,200 @@
+---
+title: Getting Started with AdaptAI
+description: Set up your AdaptAI account and take your first steps to automate employee support with AI-driven instant answers.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+<Callout kind="info">
+
+- Admin access to your company's Slack, Microsoft Teams, or Gmail workspace
+- Company documents ready (PDFs, docs) for AI training
+- A web browser for the AdaptAI dashboard
+
+</Callout>
+
+## Create Your AdaptAI Account
+
+Sign up and configure your account in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+
+  Visit [https://dashboard.adapt.ai](https://dashboard.adapt.ai) and click "Start Free Trial".
+
+  Fill in your company details and create your admin account.
+
+  </Step>
+
+  <Step title="Verify Email" icon="mail">
+
+  Check your inbox for the verification email from AdaptAI.
+
+  Click the link to activate your account.
+
+  </Step>
+
+  <Step title="Complete Onboarding" icon="check-circle">
+
+  In the dashboard, select your primary language (supports 30+ languages).
+
+  Choose integrations like Slack or Teams.
+
+  </Step>
+</Steps>
+
+## Upload Company Documents
+
+Train your AI with your knowledge base.
+
+<Steps>
+  <Step title="Navigate to Documents" icon="upload">
+
+  From the dashboard sidebar, go to `Documents`.
+
+  Click "Upload New Document".
+
+  </Step>
+
+  <Step title="Select Files" icon="file-text">
+
+  Drag and drop PDFs, Word docs, or text files (max 50MB each).
+
+  Add a description for context, like "HR Policy Manual 2024".
+
+  </Step>
+
+  <Step title="Process and Index" icon="zap">
+
+  Click "Process". AdaptAI extracts and indexes content in `<60s`.
+
+  Monitor progress in the `Analytics` tab.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+
+Upload 5-10 key documents first, such as employee handbooks and FAQs, for optimal results.
+
+</Callout>
+
+## Initiate Your First AI Chat Session
+
+Connect AdaptAI to your tools and test a chat.
+
+<Tabs>
+  <Tab title="Slack" icon="message-circle">
+
+  In dashboard, go to `Integrations > Slack`.
+
+  Click "Connect" and authorize your workspace.
+
+  Post in your channel:
+
+  ```
+  @AdaptAI What is our vacation policy?
+  ```
+
+  Get instant response powered by your documents.
+
+  </Tab>
+
+  <Tab title="Microsoft Teams" icon="monitor">
+
+  Navigate to `Integrations > Teams`.
+
+  Install the AdaptAI app from Teams store.
+
+  Message the bot:
+
+  ```
+  Hi AdaptAI, explain remote work guidelines.
+  ```
+
+  </Tab>
+
+  <Tab title="Web Chat" icon="globe">
+
+  Embed in your intranet:
+
+  ```html
+  <script src="https://dashboard.adapt.ai/embed.js"></script>
+  <adapt-ai-chat api-key="YOUR_ADAPTAI_API_KEY"></adapt-ai-chat>
+  ```
+
+  </Tab>
+</Tabs>
+
+## Set Up Employee Access
+
+Enable 24/7 support for your team.
+
+<Steps>
+  <Step title="Invite Users" icon="users">
+
+  Go to `Team > Add Members`.
+
+  Enter employee emails and assign roles (`Employee` or `Admin`).
+
+  </Step>
+
+  <Step title="Configure Permissions" icon="shield">
+
+  Set document access levels.
+
+  Enable analytics sharing for managers.
+
+  </Step>
+
+  <Step title="Notify Team" icon="bell">
+
+  Send announcement in Slack/Teams with quickstart link.
+
+  </Step>
+</Steps>
+
+## Test Instant Answer Functionality
+
+Verify everything works.
+
+```javascript
+// Example API test (Node.js)
+const response = await fetch('https://api.example.com/v1/chat', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_ADAPTAI_API_KEY',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    message: 'What is our PTO policy?',
+    context: 'hr-documents'
+  })
+});
+const data = await response.json();
+console.log(data.answer);
+```
+
+<Callout kind="success">
+
+Ask complex questions like "How do I request time off during holidays?" Expect accurate, cited responses saving 40% HR time.
+
+</Callout>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure API access and advanced auth.
+  </Card>
+
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize AI behavior and integrations.
+  </Card>
+
+  <Card title="Analytics" icon="bar-chart-3" href="/analytics">
+    Monitor usage and improve answers.
+  </Card>
+</Columns>

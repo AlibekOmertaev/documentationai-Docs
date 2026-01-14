@@ -1,0 +1,143 @@
+---
+title: Core Features of AdaptAI
+description: Explore the essential capabilities of AdaptAI, from AI-powered support to deep analytics, designed for efficient corporate employee assistance.
+---
+
+## Overview
+
+AdaptAI delivers AI-powered employee support that automates responses to queries, integrates with your tools, and provides actionable insights. You gain 24/7 availability, reducing HR workload by 40%. Upload company documents, chat in multiple languages, and customize responses to match your policies.
+
+<Callout kind="tip">
+  Start by uploading your employee handbook to enable instant, accurate answers.
+</Callout>
+
+## Key Features
+
+Discover the core capabilities through these highlights.
+
+<Columns cols={3}>
+  <Card title="24/7 AI Chat" icon="message-circle" href="#24-7-ai-chat">
+    Instant responses to employee questions, available anytime.
+  </Card>
+  <Card title="Document Retrieval" icon="file-text" href="#document-retrieval">
+    AI searches your uploaded docs for precise answers.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#analytics">
+    Track support trends and improve efficiency.
+  </Card>
+  <Card title="Multi-Language" icon="globe" href="#multi-language">
+    Support global teams in over 30 languages.
+  </Card>
+  <Card title="Custom Responses" icon="settings" href="#custom-responses">
+    Tailor AI to your company guidelines.
+  </Card>
+</Columns>
+
+## 24/7 AI Chat
+
+Your employees ask questions via chat, and AdaptAI responds instantly using your knowledge base. No more waiting for team leads.
+
+Set up the chat in minutes:
+
+<Steps>
+  <Step title="Connect Channel" icon="plug">
+    Integrate with Slack or Teams.
+
+````bash
+# Slack app installation (example)
+npm install @slack/bolt
+````
+
+  </Step>
+  <Step title="Configure Endpoint" icon="settings">
+    Point to AdaptAI API.
+
+    <ParamField path="webhook" param-type="string" required="true">
+      Your Slack webhook URL.
+    </ParamField>
+  </Step>
+  <Step title="Test Query" icon="play">
+    Send a message like "What's our PTO policy?"
+  </Step>
+</Steps>
+
+## Document-Based Knowledge Retrieval
+
+Upload PDFs, docs, or policies. AdaptAI retrieves relevant sections to answer queries accurately.
+
+<CodeGroup tabs="JavaScript,Python">
+````javascript
+// Upload document via API
+const response = await fetch('https://api.adaptai.com/v1/documents', {
+  method: 'POST',
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+  body: formData  // File upload
+});
+````
+````python
+# Python upload example
+import requests
+response = requests.post(
+    'https://api.adaptai.com/v1/documents',
+    headers={'Authorization': f'Bearer {YOUR_API_KEY}'},
+    files={'file': open('handbook.pdf', 'rb')}
+)
+````
+</CodeGroup>
+
+## Advanced Analytics
+
+Gain insights into common queries, response times, and resolution rates.
+
+| Metric | Description | Target |
+|--------|-------------|--------|
+| Query Volume | Daily support requests | `<1000` |
+| Avg Response Time | Time to first reply | `<5s` |
+| Satisfaction Score | Employee feedback | `>4.5/5` |
+
+View dashboards at `https://dashboard.adaptai.com/analytics`.
+
+```mermaid
+graph LR
+    A[Employee Query] --> B[AI Response]
+    B --> C[Analytics Log]
+    C --> D[Dashboard Insights]
+    D --> E[HR Actions]
+```
+
+## Multi-Language Support
+
+AdaptAI handles over 30 languages seamlessly for international teams.
+
+<Tabs>
+  <Tab title="English" icon="globe">
+    Default for most queries.
+  </Tab>
+  <Tab title="Spanish" icon="flag">
+    Set `language=es` in config.
+  </Tab>
+  <Tab title="French" icon="flag">
+    Supports `language=fr` automatically detects from user input.
+  </Tab>
+</Tabs>
+
+## Customizable AI Responses
+
+Align AI with your policies by editing response templates.
+
+<Expandable title="Advanced Customization" default-open="false">
+
+Edit via dashboard:
+
+```json
+{
+  "policy": "PTO",
+  "template": "Employees get {days} PTO days per year. Check HR portal for details."
+}
+```
+
+</Expandable>
+
+<Callout kind="success">
+  Customize now to enforce compliance and branding.
+</Callout>

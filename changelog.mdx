@@ -1,0 +1,140 @@
+---
+title: AdaptAI Changelog
+description: Track the latest updates, improvements, and new features in AdaptAI to stay informed on platform enhancements.
+---
+
+## Recent Releases
+
+AdaptAI releases updates regularly to enhance AI support capabilities, improve performance, and add new integrations. Review the latest versions below to see what's new.
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Enhanced analytics dashboard with real-time employee query insights and usage trends across teams.
+- Added support for document uploads in chat, allowing AI to analyze PDFs and docs directly.
+- Multi-language expansion to 35+ languages, including Arabic and Hindi for global teams.
+
+## Improvements
+
+- Reduced response times by 25% for high-volume queries.
+- Better Slack and Microsoft Teams integration with threaded replies.
+
+## Bug Fixes
+
+- Fixed intermittent chat history loading issues.
+- Resolved analytics export errors for large datasets.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["bugfix", "security"]}>
+
+## Security Updates
+
+- Implemented stricter rate limiting on API endpoints to prevent abuse.
+- Updated encryption for stored chat transcripts.
+
+## Bug Fixes
+
+- Corrected Gmail integration sync failures during peak hours.
+- Fixed dashboard refresh loops in Teams embeds.
+
+## Improvements
+
+- Optimized memory usage for long-running sessions, saving 15% on server resources.
+
+</Update>
+
+<Update label="2024-08-05" description="v1.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Introduced custom AI personas for department-specific support (e.g., HR, IT).
+- Added webhook support for real-time notifications to external tools.
+
+## Breaking Changes
+
+- Updated API version to `{`/v1`}` endpoints. Migrate by updating your integration code.
+
+## Bug Fixes
+
+- Patched query parsing errors for complex employee questions.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade AdaptAI seamlessly.
+
+<Steps>
+  <Step title="Backup Configuration" icon="database">
+
+    Export your current settings.
+
+````bash
+adapt-ai-cli export-config > adaptai-backup.json
+````
+
+  </Step>
+  <Step title="Update SDK" icon="package">
+
+    Install the latest version.
+
+    <CodeGroup tabs="npm,yarn">
+````bash
+npm install adapt-ai-sdk@latest
+````
+
+````bash
+yarn add adapt-ai-sdk@latest
+````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Migrate API Calls" icon="code">
+
+    Update your API base URL if using v1 endpoints.
+
+````javascript
+// Old
+const response = await fetch('https://api.example.com/v0/queries');
+
+// New
+const response = await fetch('https://api.example.com/v1/queries', {
+  headers: {
+    'Authorization': `Bearer ${YOUR_API_KEY}`
+  }
+});
+````
+
+  </Step>
+  <Step title="Test Integration" icon="check-circle">
+
+    Verify Slack/Teams bots respond correctly.
+
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+
+**Breaking Change Notice:** v1.1.0 requires updating to `{`/v1`}` API paths. Review your integrations and test in staging before production deployment.
+
+</Callout>
+
+## Upcoming Roadmap
+
+Discover planned enhancements coming soon.
+
+<Columns cols={3}>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="/docs/analytics">
+    Predictive insights and custom reports.
+  </Card>
+  <Card title="Voice Support" icon="mic" href="/docs/voice">
+    Natural voice interactions via phone.
+  </Card>
+  <Card title="Enterprise SSO" icon="shield" href="/docs/sso">
+    SAML and OAuth for secure access.
+  </Card>
+</Columns>
+
+Stay tuned for beta access announcements in the dashboard. For migration help, contact support@adapt.ai.

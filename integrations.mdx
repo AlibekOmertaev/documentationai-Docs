@@ -1,0 +1,189 @@
+---
+title: Integrations with AdaptAI
+description: Learn how to connect AdaptAI with popular tools like Slack, Teams, and Gmail to streamline employee support workflows.
+---
+
+## Overview
+
+Connect AdaptAI to your existing tools to automate employee support notifications, sync emails, and trigger custom actions. These integrations enable 24/7 AI responses in your preferred channels, reducing response times and centralizing support.
+
+<Callout kind="info">
+Before starting, ensure you have admin access to AdaptAI dashboard at `https://dashboard.example.com` and the target tools. Generate an API key from your AdaptAI settings.
+</Callout>
+
+## Integration Options
+
+<Columns cols={2}>
+  <Card title="Slack Notifications" icon="message-circle" href="#slack">
+    Send AI responses and alerts directly to Slack channels.
+  </Card>
+  <Card title="Microsoft Teams" icon="users" href="#teams">
+    Configure channels for team-wide support updates.
+  </Card>
+  <Card title="Gmail Sync" icon="mail" href="#gmail">
+    Synchronize employee queries from Gmail inbox.
+  </Card>
+  <Card title="Custom Webhooks" icon="zap" href="#webhooks">
+    Build flexible integrations with incoming webhooks.
+  </Card>
+</Columns>
+
+## Prerequisites
+
+Complete these steps first to prepare your environment.
+
+<Steps>
+  <Step title="Generate API Key" icon="key">
+    Log in to `https://dashboard.example.com/settings/api` and create a new key named `integrations-{your-team}`.
+  </Step>
+  <Step title="Verify Permissions" icon="shield">
+    Ensure your account has `integrations:write` scope enabled.
+  </Step>
+  <Step title="Test Connectivity" icon="check-circle">
+    Use the dashboard tester to ping `https://api.example.com/v1/ping`.
+  </Step>
+</Steps>
+
+## Platform-Specific Setup
+
+Use the tabs below to configure each integration.
+
+<Tabs>
+  <Tab title="Slack" icon="message-circle">
+
+## Slack Integration
+
+Set up incoming webhooks in Slack to receive AdaptAI notifications.
+
+<Steps>
+  <Step title="Create Slack App" icon="plus">
+    Visit `https://api.slack.com/apps` and create a new app.
+  </Step>
+  <Step title="Enable Webhooks" icon="settings">
+    Under **Features > Incoming Webhooks**, activate and generate a URL like `https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK`.
+  </Step>
+  <Step title="Configure in AdaptAI" icon="link">
+    In AdaptAI dashboard, go to **Integrations > Slack** and paste your webhook URL.
+  </Step>
+</Steps>
+
+Test with this payload:
+
+````json
+{
+  "text": "New AI response: Employee query resolved in <2min.",
+  "channel": "#support",
+  "username": "AdaptAI Bot"
+}
+````
+
+  </Tab>
+
+  <Tab title="Microsoft Teams" icon="users">
+
+## Microsoft Teams Channels
+
+Connect Teams channels to AdaptAI for real-time updates.
+
+<Steps>
+  <Step title="Create Teams App" icon="package">
+    Use Microsoft App Registration Portal at `https://portal.azure.com` to register an app.
+  </Step>
+  <Step title="Get Channel ID" icon="hash">
+    In Teams, note the channel ID from the URL or Graph API.
+  </Step>
+  <Step title="Link in AdaptAI" icon="link">
+      Navigate to **Integrations > Teams** and enter your `tenantId`, `clientId`, and `channelId`.
+    </Step>
+</Steps>
+
+<Callout kind="tip">
+Use OAuth 2.0 with scope `https://graph.microsoft.com/ChannelMessage.Send`.
+</Callout>
+
+  </Tab>
+
+  <Tab title="Gmail" icon="mail">
+
+## Gmail Synchronization
+
+Sync Gmail for email-based employee support.
+
+<Steps>
+  <Step title="Enable Gmail API" icon="api">
+    Go to Google Cloud Console, enable Gmail API, and create OAuth credentials.
+  </Step>
+  <Step title="Authorize AdaptAI" icon="unlock">
+    Download JSON key and upload to AdaptAI **Integrations > Gmail**.
+  </Step>
+  <Step title="Set Filters" icon="filter">
+    Define labels like `adapt-ai-support` for auto-routing.
+  </Step>
+</Steps>
+
+  </Tab>
+
+  <Tab title="Webhooks" icon="zap">
+
+## Custom Webhook Setup
+
+Receive events from AdaptAI via webhooks.
+
+Expose a public endpoint at `https://your-webhook-url.com/adapt-ai` and register it in AdaptAI dashboard.
+
+<Request tabs="JavaScript,cURL" show-lines="true">
+  ```javascript
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+app.post('/adapt-ai', (req, res) => {
+  console.log('Event:', req.body.event);
+  res.status(200).json({received: true});
+});
+
+app.listen(3000);
+  ```
+  ```bash
+curl -X POST https://api.example.com/v1/webhooks \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://your-webhook-url.com/adapt-ai",
+    "events": ["query.resolved", "analytics.daily"]
+  }'
+  ```
+</Request>
+
+<Response tabs="200">
+```json
+{
+  "success": true,
+  "webhook_id": "wh_123abc456def"
+}
+```
+</Response>
+
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+<ExpandableGroup>
+  <Expandable title="Security Considerations" default-open="true">
+    Rotate API keys every 90 days. Use HTTPS only for webhooks. Limit scopes to `integrations:read` where possible.
+  </Expandable>
+  <Expandable title="Monitoring Integrations">
+    Enable logs in AdaptAI dashboard to track failures. Set up alerts for >5% error rates.
+  </Expandable>
+</ExpandableGroup>
+
+## Troubleshooting
+
+- **Webhook timeouts**: Ensure your endpoint responds in `<5s`.
+- **OAuth errors**: Verify client secrets match exactly.
+- Check AdaptAI status at `https://status.example.com`.
+
+<Callout kind="success">
+Your integrations now power seamless employee support. Explore [analytics](/analytics) next.
+</Callout>

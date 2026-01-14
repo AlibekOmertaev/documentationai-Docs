@@ -1,0 +1,33 @@
+---
+title: Cannot Upload Documents
+description: Fix issues when uploading files to AdaptAI.
+---
+
+## Symptoms
+
+- Upload fails or loads forever
+- Error: "Upload failed"
+
+## Causes
+
+- File size exceeds 20MB
+- Unsupported file type
+- Network interruption
+
+## Solution
+
+<Steps>
+  <Step title="Check your file size and type">
+    ````tip
+    Ensure your document is below 20MB and is PDF, DOCX, or TXT.
+    ````
+  </Step>
+  <Step title="Test your connection">
+    ````bash
+    ping adaptai.com
+    ````
+  </Step>
+  <Step title="Try again after a refresh">
+    Refresh the page and retry upload. If issues remain, contact support.
+  </Step>
+</Steps>
